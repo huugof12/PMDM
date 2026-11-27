@@ -8,6 +8,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+
 import java.util.ArrayList;
 
 public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojuegos.ViewHolder> {
@@ -44,9 +47,11 @@ public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojue
         Videojuego juego = videojuegos.get(position);
         holder.tvTitulo.setText(juego.getTitulo());
         holder.tvSubtitulo.setText(juego.getPlataforma());
-        holder.ivImagen.setImageResource(juego.getImagen());
+        Glide.with(holder.itemView)
+                .load(juego.getImagen())
+                .into(holder.ivImagen);
 
-        // Paso 7b: Clic en la fila
+
         holder.itemView.setOnClickListener(v ->
                 Toast.makeText(v.getContext(), juego.getTitulo(), Toast.LENGTH_SHORT).show());
     }
