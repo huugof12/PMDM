@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "titulo": "The Legend of Zelda: Tears of the Kingdom",
+    "plataforma": "Nintendo Switch",
+    "imagen": "https://picsum.photos/id/1011/300/300"
+  },
+  {
+    "id": 2,
+    "titulo": "Elden Ring",
+    "plataforma": "PlayStation 5 / PC",
+    "imagen": "https://picsum.photos/id/1015/300/300"
+  },
+  {
+    "id": 3,
+    "titulo": "God of War Ragnarök",
+    "plataforma": "PlayStation 5",
+    "imagen": "https://picsum.photos/id/1016/300/300"
+  },
+  {
+    "id": 4,
+    "titulo": "Cyberpunk 2077",
+    "plataforma": "PC / Xbox Series X",
+    "imagen": "https://picsum.photos/id/1018/300/300"
+  },
+  {
+    "id": 5,
+    "titulo": "Super Mario Odyssey",
+    "plataforma": "Nintendo Switch",
+    "imagen": "https://picsum.photos/id/1019/300/300"
+  },
+  {
+    "id": 6,
+    "titulo": "Halo Infinite",
+    "plataforma": "Xbox Series X / PC",
+    "imagen": "https://picsum.photos/id/1020/300/300"
+  },
+  {
+    "id": 7,
+    "titulo": "Red Dead Redemption 2",
+    "plataforma": "PlayStation 4 / PC",
+    "imagen": "https://picsum.photos/id/1024/300/300"
+  },
+  {
+    "id": 8,
+    "titulo": "Hollow Knight",
+    "plataforma": "Multiplataforma",
+    "imagen": "https://picsum.photos/id/1025/300/300"
+  }
+]
