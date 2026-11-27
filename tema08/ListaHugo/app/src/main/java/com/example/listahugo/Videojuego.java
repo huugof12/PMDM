@@ -3,7 +3,7 @@ package com.example.listahugo;
 public class Videojuego {
     private String titulo;
     private String plataforma;
-    private int imagen;
+    private String imagen;
 
     public Videojuego(String titulo, String plataforma, String imagen) {
         this.titulo = titulo;

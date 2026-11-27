@@ -1,37 +1,64 @@
 package com.example.listahugo;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
-import java.util.ArrayList;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
+    private static final String TAG = "MainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         ArrayList<Videojuego> videojuegos = new ArrayList<>();
-        videojuegos.add(new Videojuego("The Legend of Zelda: Tears of the Kingdom", "Nintendo Switch", R.drawable.ic_game_1));
-        videojuegos.add(new Videojuego("Elden Ring", "PlayStation 5 / PC", R.drawable.ic_game_2));
-        videojuegos.add(new Videojuego("God of War Ragnarök", "PlayStation 5", R.drawable.ic_game_3));
-        videojuegos.add(new Videojuego("Cyberpunk 2077", "PC / Xbox Series X", R.drawable.ic_game_4));
-        videojuegos.add(new Videojuego("Super Mario Odyssey", "Nintendo Switch", R.drawable.ic_game_5));
-        videojuegos.add(new Videojuego("Halo Infinite", "Xbox Series X / PC", R.drawable.ic_game_6));
-        videojuegos.add(new Videojuego("Red Dead Redemption 2", "PlayStation 4 / PC", R.drawable.ic_game_7));
-        videojuegos.add(new Videojuego("Hollow Knight", "Multiplataforma", R.drawable.ic_game_8));
-
+        try {
+            JSONArray array = new JSONArray(leerRaw(R.raw.datos));
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject objeto = array.getJSONObject(i);
+                videojuegos.add(new Videojuego(
+                        objeto.getString("titulo"),
+                        objeto.getString("plataforma"),
+                        objeto.getString("imagen")));
+            }
+        } catch (IOException | JSONException e) {
+            Log.e(TAG, "Error al leer datos.json", e);
+            Toast.makeText(this, R.string.error_json, Toast.LENGTH_LONG).show();
+        }
 
         RecyclerView rvLista = findViewById(R.id.rvLista);
         rvLista.setLayoutManager(new LinearLayoutManager(this));
-
         rvLista.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
-
-
         rvLista.setAdapter(new AdaptadorVideojuegos(videojuegos));
+    }
 
+    private String leerRaw(int idRecurso) throws IOException {
+        try (InputStream entrada = getResources().openRawResource(idRecurso);
+             BufferedReader lector = new BufferedReader(
+                     new InputStreamReader(entrada, StandardCharsets.UTF_8))) {
+            StringBuilder texto = new StringBuilder();
+            String linea;
+            while ((linea = lector.readLine()) != null) {
+                texto.append(linea).append('\n');
+            }
+            return texto.toString();
+        }
     }
 }
