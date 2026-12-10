@@ -3,4 +3,5 @@
     <string name="imagen_elemento">Imagen del elemento</string>
     <string name="cabecera">Los videojuegos de Hugo</string>
     <string name="error_json">Error al leer el archivo datos.json</string>
+    <string name="error_servidor">No se ha podido conectar con el servidor</string>
 </resources>
