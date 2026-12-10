@@ -2,6 +2,7 @@ package com.example.listahugo;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,11 +10,11 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -28,12 +29,14 @@ public class MainActivity extends AppCompatActivity {
     private final ArrayList<Videojuego> videojuegos = new ArrayList<>();
     private AdaptadorVideojuegos adaptador;
     private RequestQueue cola;
+    private CircularProgressIndicator pbCargando;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        pbCargando = findViewById(R.id.pbCargando);
         adaptador = new AdaptadorVideojuegos(videojuegos);
 
         RecyclerView rvLista = findViewById(R.id.rvLista);
@@ -46,21 +49,21 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cargarVideojuegos() {
+        pbCargando.setVisibility(View.VISIBLE);
         JsonArrayRequest peticion = new JsonArrayRequest(
                 Request.Method.GET,
                 URL_LISTAR,
                 null,
-                this::rellenarLista,
+                respuesta -> {
+                    pbCargando.setVisibility(View.GONE);
+                    rellenarLista(respuesta);
+                },
                 error -> {
+                    pbCargando.setVisibility(View.GONE);
                     Log.e(TAG, "Error al cargar la lista", error);
                     Toast.makeText(this, R.string.error_servidor, Toast.LENGTH_LONG).show();
                 }
         );
-        peticion.setRetryPolicy(new DefaultRetryPolicy(
-                10000,
-                DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
-                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
-        ));
         cola.add(peticion);
     }
 
