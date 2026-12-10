@@ -4,4 +4,6 @@
     <string name="cabecera">Los videojuegos de Hugo</string>
     <string name="error_json">Error al leer el archivo datos.json</string>
     <string name="error_servidor">No se ha podido conectar con el servidor</string>
+    <string name="titulo_detalle">Detalle</string>
+    <string name="error_no_existe">Este videojuego ya no está en el servidor</string>
 </resources>

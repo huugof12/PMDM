@@ -1,11 +1,12 @@
 package com.example.listahugo;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -51,9 +52,11 @@ public class AdaptadorVideojuegos extends RecyclerView.Adapter<AdaptadorVideojue
                 .load(juego.getImagen())
                 .into(holder.ivImagen);
 
-
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(), juego.getTitulo(), Toast.LENGTH_SHORT).show());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_ID, juego.getId());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
