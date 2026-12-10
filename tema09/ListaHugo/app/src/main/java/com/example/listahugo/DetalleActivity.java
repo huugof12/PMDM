@@ -29,6 +29,7 @@ public class DetalleActivity extends AppCompatActivity {
     private ImageView ivImagenDetalle;
     private TextView tvTituloDetalle;
     private TextView tvPlataformaDetalle;
+    private TextView tvErrorDetalle;
     private CircularProgressIndicator pbDetalle;
 
     @Override
@@ -45,6 +46,7 @@ public class DetalleActivity extends AppCompatActivity {
         ivImagenDetalle = findViewById(R.id.ivImagenDetalle);
         tvTituloDetalle = findViewById(R.id.tvTituloDetalle);
         tvPlataformaDetalle = findViewById(R.id.tvPlataformaDetalle);
+        tvErrorDetalle = findViewById(R.id.tvErrorDetalle);
         pbDetalle = findViewById(R.id.pbDetalle);
 
         int id = getIntent().getIntExtra(EXTRA_ID, -1);
@@ -71,7 +73,11 @@ public class DetalleActivity extends AppCompatActivity {
                 error -> {
                     pbDetalle.setVisibility(View.GONE);
                     Log.e(TAG, "Error al cargar el detalle", error);
-                    Toast.makeText(this, R.string.error_servidor, Toast.LENGTH_LONG).show();
+                    if (error.networkResponse != null && error.networkResponse.statusCode == 404) {
+                        mostrarError(R.string.error_no_existe);
+                    } else {
+                        mostrarError(R.string.error_servidor);
+                    }
                 }
         );
         cola.add(peticion);
@@ -82,6 +88,11 @@ public class DetalleActivity extends AppCompatActivity {
             String titulo = objeto.getString("titulo");
             String plataforma = objeto.getString("plataforma");
             String imagen = objeto.getString("imagen");
+
+            tvErrorDetalle.setVisibility(View.GONE);
+            ivImagenDetalle.setVisibility(View.VISIBLE);
+            tvTituloDetalle.setVisibility(View.VISIBLE);
+            tvPlataformaDetalle.setVisibility(View.VISIBLE);
 
             tvTituloDetalle.setText(titulo);
             tvPlataformaDetalle.setText(plataforma);
@@ -96,6 +107,14 @@ public class DetalleActivity extends AppCompatActivity {
             Log.e(TAG, "Error al leer el JSON del detalle", e);
             Toast.makeText(this, R.string.error_json, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void mostrarError(int idMensaje) {
+        ivImagenDetalle.setVisibility(View.GONE);
+        tvTituloDetalle.setVisibility(View.GONE);
+        tvPlataformaDetalle.setVisibility(View.GONE);
+        tvErrorDetalle.setText(idMensaje);
+        tvErrorDetalle.setVisibility(View.VISIBLE);
     }
 
     @Override
